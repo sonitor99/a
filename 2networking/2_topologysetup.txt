@@ -1,0 +1,71 @@
+devices:
+- router 2911
+- 2 switches 2960
+- 2 PCs per switch
+- 1 accesspoint on switch0
+    - 2 laptops on access point
+
+connections:
+- copper straight through for all
+- connect gigabit ethernet ports of router to switches (g0/0 to f0/1 and g0/1 to f0/1)
+- connect the rest of the devices to switches through fast ethernet ports
+- ofc no wired connection bw AP and laptops
+
+router to switch config:
+- enable
+- configure terminal
+- interface gigabitEthernet 0/0
+- ip address 192.168.1.254 255.255.255.0
+- no shutdown
+- exit
+- interface gigabitEthernet 0/1
+- ip address 192.168.2.254 255.255.255.0
+- no shutdown
+- exit
+- end
+- show ip interface brief
+- copy running-config startup-config (then just press enter noo text in the prompt)
+
+assigning IP to PCs:
+- for each PC, open desktop > ip configuration
+- set IPv4 static addr to 192.168.1.1/2 or 192.168.2.1/2 (depending on LAN and pc)
+- set default gateway to 192.168.1/2.254
+- send pings within the LAN and to the other LAN too. 
+    - for the other LAN the first ping might timeout while ARP is still figuring out addresses
+
+access point config:
+- go to config > port 1
+- SSID = CNLAB
+- choose auth: WPA2-PSK
+- assign the pass key as CNLAB1234
+
+connecting laptops and assigning their IP:
+- in physical, turn off laptop, remove wtv LAN card is there and add the wireless WPC300N card 
+- turn the laptop on again (this was LAN card installation)
+- desktop > PC wireless
+- go to connect, refresh and select CNLAB, enter pw
+- go back to desktop, then IP config, it should show wireless
+- assign static IP as 192.168.1.3/4 and default gateway .....1.254
+- send pings to confirm
+
+switch configuration:
+- enable
+- configure terminal
+- hostname SW0
+- interface range fastEthernet 0/1-5 (we use range here instead of individually configuring each port)
+- switchport mode access
+- switchport access vlan 1
+- no shutdown
+- end
+- show vlan brief
+- show mac address-table
+
+## additional - setting up a dns server:
+- place server-pt next to switch 0
+- connect using copper straight through bw f0/1 to switch f0/5
+- desktop > ipconfig - set ip to 192.168.1.10 and add the default gateway
+- go to services > dns, turn dns on
+- name: cnlab.com, type: A Record, address: 192.168.1.10
+- click add
+- come to pc0, ip config, in dns server add the ip of the server
+- pc0, command prompt mein do 'nslookup cnlab.com' and youll get dns server ip

@@ -1,0 +1,49 @@
+devices:
+- 1 router 2911
+- 3 switch 2960
+- 2 pc per switch
+
+connections:
+- router to switch: copper straight g0/0,1,2 to f0/1
+- switch to pc: copper straight f0/2,3 to f0
+
+what we're doing:
+- for 192.168.10.0.....
+- making subnets of /26, /27, /28 respectively on the switches
+- subnet of 26(...192): 64 addresses possible i.e .0 to .63, out of which .1-.62 usable
+- subnet of 27(...224): 32 addresses possible i.e .64 to .95, out of which .65-.94 usable
+- subnet of 28(...240): 16 addresses possible i.e .96 to .111, out of which .97-.110 usable
+- we'll make the last addr usable the addr for our router-switch link, it will also be default gateway
+
+router config:
+- enable
+- configure terminal
+- interface gigabitEthernet 0/0
+- ip address 192.168.10.62 255.255.255.192
+- no shutdown
+- exit
+- configure terminal
+- interface gigabitEthernet 0/1
+- ip address 192.168.10.94 255.255.255.224
+- no shutdown
+- exit
+- configure terminal
+- interface gigabitEthernet 0/0
+- ip address 192.168.1.110 255.255.255.240
+- no shutdown
+- exit
+- end
+- show ip interface brief
+
+assign ip addresses and default gateways to pc:
+- pc0: 192.168.10.1, 192.168.10.62
+- pc1: 192.168.10.2, 192.168.10.62
+- pc2: 192.168.10.65, 192.168.10.94
+- pc3: 192.168.10.66, 192.168.10.94
+- pc4: 192.168.10.97, 192.168.10.110
+- pc5: 192.168.10.98, 192.168.10.110
+
+also assign subnet masks above
+
+verify:
+- show ip route on the router, check the statements starting w C

@@ -1,0 +1,5 @@
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/14wsanalyze/ethernet.txt" -OutFile "ethernet.txt"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/14wsanalyze/receivertcp.cpp" -OutFile "receivertcp.cpp"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/14wsanalyze/receiverudp.cpp" -OutFile "receiverudp.cpp"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/14wsanalyze/sendertcp.cpp" -OutFile "sendertcp.cpp"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/14wsanalyze/senderudp.cpp" -OutFile "senderudp.cpp"

@@ -1,0 +1,6 @@
+open cmd shell and run ping 8.8.8.8
+go back to wireshark home screen (stop capturing packets, then file > close)
+click wifi
+filter icmp
+see the request and response
+analyze src, dest mac and ethernet type in ethernet ii

@@ -1,0 +1,199 @@
+
+## NETWORKING COMMANDS PRACTICE
+
+### A. COMMANDS SUPPORTED IN PACKET TRACER
+
+1. ping
+- where: PC0 > Desktop > Command Prompt
+- example: ping 192.168.1.2
+- example: ping 192.168.2.1
+- tests whether another device is reachable using ICMP Echo Request and Echo Reply packets
+- returns replies, round-trip times and packet loss statistics
+- ping to 192.168.1.2 tests communication within LAN 1
+- ping to 192.168.2.1 tests communication across the router
+- the first ping might time out while ARP resolves MAC addresses
+
+2. ipconfig
+- where: Any PC > Desktop > Command Prompt
+- example: ipconfig
+- example: ipconfig /all
+- displays the computer's IP configuration
+- returns IP address, subnet mask and default gateway
+- /all provides additional details, such as MAC address and DNS server
+- PC0 should show:
+  - IP: 192.168.1.1
+  - Mask: 255.255.255.0
+  - Gateway: 192.168.1.254
+  - DNS: 192.168.1.10
+
+3. arp
+- where: PC0 > Desktop > Command Prompt
+- example: arp -a
+- displays the ARP table, which maps IPv4 addresses to MAC addresses
+- returns IP-to-MAC address mappings learned by the device
+- ping another device first to populate the ARP table
+- PC0 may show entries for:
+  - 192.168.1.2 (PC1)
+  - 192.168.1.254 (Router0 gateway)
+- when communicating with PC2 on another LAN, PC0 uses the MAC address of its gateway, not PC2's MAC address
+
+4. tracert
+- where: PC0 > Desktop > Command Prompt
+- example: tracert 192.168.2.1
+- traces the path packets take to reach a destination
+- returns intermediate router hops and their response times
+- expected:
+  - Hop 1: 192.168.1.254 (Router0)
+  - Hop 2: 192.168.2.1 (PC2)
+- uses increasing TTL values to discover routers along the path
+
+5. nslookup
+- where: PC0 > Desktop > Command Prompt
+- example: nslookup cnlab.com
+- queries a DNS server to resolve a domain name into an IP address
+- requires our configured DNS server at 192.168.1.10
+- returns:
+  - Domain: cnlab.com
+  - Resolved IP: 192.168.1.10
+- if you enter interactive nslookup mode (the > prompt), type exit to return to C:\>
+
+6. netstat
+- where: PC0 > Desktop > Command Prompt, if supported
+- example: netstat
+- displays network connection information and statistics
+- may show TCP connections, listening ports or protocol statistics
+- Packet Tracer supports only a limited set of commands, so check help
+- for full netstat functionality, use Windows PowerShell instead
+
+
+### B. COMMANDS NOT AVAILABLE / NOT FULLY SUPPORTED IN PACKET TRACER
+
+Run these on your actual Windows laptop using PowerShell or Command Prompt.
+
+1. route
+- where: Windows PowerShell / Command Prompt
+- example: route print
+- displays the computer's IP routing table
+- returns:
+  - Network Destination
+  - Netmask
+  - Gateway
+  - Interface
+  - Metric
+- 0.0.0.0 with mask 0.0.0.0 represents the default route
+- the default route is used when no more specific route matches
+- Packet Tracer alternative:
+  - Router0 > CLI
+  - enable
+  - show ip route
+- Router0 should show the directly connected networks:
+  - 192.168.1.0/24
+  - 192.168.2.0/24
+
+2. pathping
+- where: Windows PowerShell / Command Prompt
+- example: pathping 8.8.8.8
+- combines traceroute-style hop discovery with packet-loss analysis
+- returns:
+  - Intermediate router hops
+  - Response times
+  - Estimated packet-loss percentages
+- takes longer than tracert because it collects additional statistics
+- difference:
+  - tracert = path and hop response times
+  - pathping = path and packet-loss analysis
+- intermediate routers may block ICMP, so missing replies do not always indicate actual packet loss
+
+3. ifconfig
+- where: Linux terminal (including WSL/Linux)
+- example: ifconfig
+- displays and can configure network interfaces
+- returns interface IP addresses, MAC addresses and interface statistics
+- Linux alternative: ip addr
+- Windows equivalent: ipconfig
+- not a normal Windows PowerShell command
+
+4. traceroute
+- where: Linux terminal (including WSL/Linux)
+- example: traceroute 8.8.8.8
+- displays the route taken to reach a destination
+- returns intermediate hops and response times
+- Windows equivalent: tracert
+- command availability depends on the Linux installation
+
+5. nbtstat
+- where: Windows Command Prompt / PowerShell (if available)
+- example: nbtstat -n
+- example: nbtstat -c
+- displays NetBIOS over TCP/IP name information
+- -n = locally registered NetBIOS names
+- -c = NetBIOS name cache
+- may show no entries if NetBIOS is disabled
+- not available on your current device, so remember its purpose and syntax for the viva
+- difference:
+  - netstat = network connections and ports
+  - nbtstat = NetBIOS names and name resolution
+
+6. nmap
+- where: Windows PowerShell / Command Prompt after installing Nmap
+- example: nmap -sT -p 5000 127.0.0.1
+- scans TCP port 5000 on your own computer
+- returns the state of the port:
+  - open = service is listening
+  - closed = no service is listening
+  - filtered = firewall/filter prevents determining the state
+- useful for checking whether our TCP server is listening on port 5000
+- Nmap is a separate tool, not a built-in Windows command
+- not installed on your current device, so remember its purpose and syntax for the viva
+
+
+### EXTRA PACKET TRACER VERIFICATION COMMANDS
+
+1. show ip interface brief
+- where: Router0 > CLI, privileged EXEC mode
+- example: show ip interface brief
+- displays router interfaces, assigned IPs and their status
+- G0/0 and G0/1 should both show up/up
+
+2. show ip route
+- where: Router0 > CLI, privileged EXEC mode
+- example: show ip route
+- displays the router's routing table
+- identifies directly connected and learned routes
+
+3. show mac address-table
+- where: Switch0 > CLI, privileged EXEC mode
+- example: show mac address-table
+- displays learned MAC addresses and associated switch ports
+- ping devices first so the switch learns their MAC addresses
+- difference:
+  - arp -a = IP address to MAC address
+  - show mac address-table = MAC address to switch port
+
+4. help
+- where: Packet Tracer PC > Desktop > Command Prompt
+- example: help
+- lists commands supported by that simulated PC
+
+
+### QUICK VIVA REVISION
+
+- ping = connectivity testing
+- ipconfig = local IP configuration
+- ifconfig = Linux network interface configuration
+- arp = IP-to-MAC address mapping
+- tracert / traceroute = packet path and hops
+- pathping = path and packet-loss statistics
+- nslookup = DNS name resolution
+- netstat = network connections and ports
+- nbtstat = NetBIOS names
+- route = routing table
+- nmap = host and port scanning
+
+- IP address identifies a device/interface logically
+- MAC address identifies a network interface at the link layer
+- default gateway forwards traffic to other networks
+- DNS converts domain names to IP addresses
+- ARP resolves local IPv4 next-hop addresses to MAC addresses
+- switch forwards Ethernet frames using MAC addresses
+- router forwards IP packets between networks

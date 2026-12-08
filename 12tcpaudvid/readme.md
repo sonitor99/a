@@ -1,0 +1,6 @@
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/12tcpaudvid/received.mp3" -OutFile "received.mp3"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/12tcpaudvid/received.mp4" -OutFile "received.mp4"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/12tcpaudvid/receiver.cpp" -OutFile "receiver.cpp"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/12tcpaudvid/sender.cpp" -OutFile "sender.cpp"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/12tcpaudvid/test.mp4" -OutFile "test.mp4"
+Invoke-RestMethod -Uri "https://raw.githubusercontent.com/sonitor99/a/a/12tcpaudvid/vine-boom.mp3" -OutFile "vine-boom.mp3"

@@ -1,0 +1,96 @@
+devices:
+- 3 router 2911
+- 3 switch 2960
+- 3 pc
+
+connections:
+- router to switch: copper straight g0/0 to f0/1
+- switch to pc: copper straight f0/2 to f0
+- router to router: copper cross over connecting g0/1 or g0/2 to g0/1
+
+config router0:
+- enable
+- configure terminal
+- interface gigabitEthernet 0/0
+- ip address 192.168.1.254 255.255.255.0
+- no shutdown
+- end
+- interface gigabitEthernet 0/1
+- ip address 10.0.0.1 255.255.255.252
+- no shutdown
+- end
+- show ip interface brief
+
+config router1:
+- enable
+- configure terminal
+- interface gigabitEthernet 0/0
+- ip address 192.168.2.254 255.255.255.0
+- no shutdown
+- end
+- interface gigabitEthernet 0/1
+- ip address 10.0.0.2 255.255.255.252
+- no shutdown
+- end
+- interface gigabitEthernet 0/2
+- ip address 10.0.0.5 255.255.255.252 
+- no shutdown
+- end
+- show ip interface brief
+//after 10.0.0.1,2 we go to 5,6. 
+//this is cus our subnet mask is /30 (since each link needs only 2 usable addresses) 
+//2 usable + 1 network addr + 1 broadcast addr --> so we have 4 possible addresses. 
+//10.0.0.0 network addr, 10.0.0.1,2 usable, and 10.0.0.3 broadcast.
+//similarly then 10.0.0.4 network addr, 10.0.0.5,6 usable, 10.0.0.7 broadcast.
+
+config router2:
+- enable
+- configure terminal
+- interface gigabitEthernet 0/0
+- ip address 192.168.3.254 255.255.255.0
+- no shutdown
+- end
+- interface gigabitEthernet 0/1
+- ip address 10.0.0.6 255.255.255.252
+- no shutdown
+- end
+- show ip interface brief
+
+ping to verify:
+- from r0, 10.0.0.2
+- from r1, 10.0.0.6, etc
+- from pc to 192.168.1/2/3.254
+- pc to pc wont work yet
+
+configuring ospf:
+- basic steps per router will be:
+    - router ospf 1 //starts ospf process 1
+    - network (network addr) (complement of subnet mask i.e wildcard mask) area 0
+- router 0:
+    - enable
+    - configure terminal
+    - router ospf 1
+    - network 192.168.1.0 0.0.0.255 area 0
+    - network 10.0.0.0 0.0.0.3 area 0
+    - end
+- router 1:
+    - enable
+    - configure terminal
+    - router ospf 1
+    - network 192.168.2.0 0.0.0.255 area 0
+    - network 10.0.0.0 0.0.0.3 area 0
+    - network 10.0.0.4 0.0.0.3 area 0
+    - end
+- router 2:
+    - enable
+    - configure terminal
+    - router ospf 1
+    - network 192.168.3.0 0.0.0.255 area 0
+    - network 10.0.0.4 0.0.0.3 area 0
+    - end
+
+verify ospf:
+- router1 cli: show ip ospf neighbor
+- router0 cli: show ip router
+- ping pc1 or pc2 from pc0
+- tracert from pc0 to pc2
